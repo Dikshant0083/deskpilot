@@ -19,7 +19,7 @@ Spoken conversations need a Google Gemini key. "Hey Jarvis" and Chrome profiles 
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     You["You: voice or text"] --> App["App<br/>window, tray, microphone"]
     App <--> Brain["Brain (Python)<br/>plans the steps"]
     Brain <--> AI["AI model you chose"]
