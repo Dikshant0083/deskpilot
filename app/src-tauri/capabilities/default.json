@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "The app's own windows: our commands and event listening only",
+  "windows": ["main", "pill", "overlay"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

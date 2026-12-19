@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Deskpilot status</title><link rel="stylesheet" href="style.css"></head>
+<body class="pill">
+  <div data-phase="working">
+    <div id="question" hidden>
+      <strong>Are you sure?</strong>
+      <p class="ask" id="ask-text"></p>
+    </div>
+    <div class="bar">
+      <span class="dot"></span>
+      <span id="status" role="status"></span>
+      <span id="level" hidden><i></i></span>
+      <button id="stop">Stop</button>
+      <button id="deny" hidden>Don't do it</button>
+      <button id="allow" class="primary" hidden>Allow</button>
+    </div>
+  </div>
+  <script src="pill.js"></script>
+</body>
+</html>

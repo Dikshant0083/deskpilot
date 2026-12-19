@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Deskpilot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" data-phase="starting">
+    <div>
+      <header>
+        <span class="dot"></span>
+        <span id="status" role="status">Starting</span>
+        <button id="stop" hidden>Stop</button>
+        <button id="open-settings" class="plain">Settings</button>
+      </header>
+      <div class="modes" role="group" aria-label="What Deskpilot may do">
+        <button data-mode="dry-run" title="Shows what it would do. Nothing is clicked or typed.">Preview</button>
+        <button data-mode="background" title="Works inside one app you choose. Your mouse stays yours.">One app</button>
+        <button data-mode="drive" title="Uses your real mouse and keyboard.">Full control</button>
+      </div>
+    </div>
+    <div>
+      <section id="problem" class="card" hidden>
+        <p id="problem-text"></p>
+        <div class="row"><button id="problem-settings">Settings</button><button id="retry" class="primary">Try again</button></div>
+      </section>
+      <section id="consent" class="card" hidden>
+        <h2>Your screen will be sent to:</h2>
+        <ul id="recipients"></ul>
+        <p>While a task runs, they receive pictures of what Deskpilot can see, and your words. Close anything private first.</p>
+        <div class="row"><button id="refuse">Not now</button><button id="agree" class="primary">Agree</button></div>
+      </section>
+      <section id="ask" class="card" hidden role="alertdialog" aria-labelledby="ask-title" aria-describedby="ask-text">
+        <h2 id="ask-title">Are you sure?</h2>
+        <p id="ask-text"></p>
+        <div class="row"><button id="deny">Don't do it</button><button id="allow" class="primary">Allow</button></div>
+      </section>
+    </div>
+    <main id="feed" tabindex="0" aria-label="Activity"></main>
+    <footer>
+      <form id="composer">
+        <textarea id="text" rows="1" aria-label="What should Deskpilot do?" placeholder="What should Deskpilot do?"></textarea>
+        <button type="button" id="live" hidden title="Talk with Deskpilot. Until you end it, Google receives your voice and screen.">Talk</button>
+        <button class="primary">Send</button>
+      </form>
+      <small><span id="wake-hint" hidden>Say "Hey Jarvis" to start talking, "goodbye" to end. </span><span id="talk" hidden>Hold <kbd id="talk-keys"></kbd> to talk. </span>Press <kbd>Esc</kbd> twice to stop.</small>
+    </footer>
+  </div>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog" id="settings-form">
+      <h2 id="settings-title">Settings</h2>
+      <label>AI model provider
+        <select id="provider">
+          <option value="demo">Demo (no account, preview only)</option>
+          <option value="openai">OpenAI</option>
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="gemini">Google Gemini</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="ollama">Ollama (runs on this computer)</option>
+        </select>
+      </label>
+      <label id="model-row">Model<input id="model" spellcheck="false" autocomplete="off"></label>
+      <label>Voice
+        <select id="stt">
+          <option value="off">Off</option>
+          <option value="whisper:small">On this computer: Whisper (about 250 MB)</option>
+          <option value="parakeet:v3">On this computer: Parakeet (about 670 MB)</option>
+          <option value="openai:gpt-4o-mini-transcribe">OpenAI</option>
+          <option value="gemini:gemini-3.5-flash-lite">Google Gemini</option>
+        </select>
+      </label>
+      <div id="speech-get" class="keyrow" hidden><span class="help" style="flex:1;margin:0" id="speech-note"></span><button type="button" id="speech-install">Download</button></div>
+      <div id="wake-row" hidden>
+        <label class="check"><input type="checkbox" id="wake" aria-describedby="wake-help">Listen for "Hey Jarvis"</label>
+        <p class="help" id="wake-help">Keeps the microphone open. The words are heard on this computer. When you say them, a conversation starts, and Google receives your voice and screen until you say "goodbye" or stop it.</p>
+      </div>
+      <div id="keys"></div>
+      <label>App for "One app" mode<select id="target"></select></label>
+      <p class="help">Only open apps are listed.</p>
+      <p id="settings-error" class="error" role="alert" hidden></p>
+      <div class="row"><button type="button" id="settings-cancel">Cancel</button><button type="submit" class="primary">Save</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="drive" aria-labelledby="drive-title">
+    <h2 id="drive-title">Give Deskpilot full control?</h2>
+    <ul>
+      <li>It uses your real mouse and keyboard, in any app.</li>
+      <li>It can see your whole main screen while a task runs.</li>
+      <li>It asks before risky steps, such as sending or deleting, but it can make mistakes.</li>
+      <li>Move the mouse to interrupt it. Press Esc twice to stop it.</li>
+    </ul>
+    <div class="row"><button id="drive-no">Cancel</button><button id="drive-yes" class="primary">Give full control</button></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

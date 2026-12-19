@@ -1,0 +1,21 @@
+[workspace]
+resolver = "3"
+members = ["engine/clients/protocol", "engine/clients/core", "engine/clients/windows", "engine/clients/macos", "app/src-tauri"]
+
+# The engine crates (Freefall, MIT: engine/LICENSE) inherit these.
+[workspace.package]
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+freefall-client-core = { path = "engine/clients/core" }
+freefall-windows = { path = "engine/clients/windows" }
+freefall-macos = { path = "engine/clients/macos" }
+freefall-protocol = { path = "engine/clients/protocol" }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+tungstenite = { version = "=0.30.0", default-features = false, features = ["handshake"] }
+getrandom = "=0.4.4"

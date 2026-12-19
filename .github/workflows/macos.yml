@@ -1,0 +1,14 @@
+# Builds and tests Deskpilot on a Mac runner. Windows cannot build the Mac
+# app (Tauri's Mac crates compile Objective-C with Apple's compiler).
+name: macos
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test the engine and the Mac backends
+        run: cargo test -p freefall-client-core -p freefall-client-protocol -p freefall-macos
+      - name: Build the app
+        run: cargo build -p deskpilot

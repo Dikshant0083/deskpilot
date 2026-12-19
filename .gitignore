@@ -1,0 +1,7 @@
+/target
+/.venv
+node_modules
+dist
+__pycache__
+*.egg-info
+/app/src-tauri/gen
